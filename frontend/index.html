@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexMock AI | Agentic AI Avatar Interview Coach</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">ApexMock <span>AI</span></span>
+      <span class="badge">Kinetic AGE Edition</span>
+    </div>
+    <div class="nav-actions">
+      <button id="btnNavAnalytics" class="btn-secondary-sm">📊 Live Traction Metrics</button>
+      <div class="live-indicator">
+        <span class="pulse-dot"></span>
+        <span>Avatar Engine Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section id="viewSetup" class="view-section active">
+      <div class="hero-header">
+        <span class="hero-tag">High-Stakes AI Avatar Sparring</span>
+        <h1>Master Your Next Interview with a Real-Time AI Avatar</h1>
+        <p>Experience realistic conversational pressure, face-to-face vocal questions, and instant STAR-method diagnostic feedback.</p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card setup-card">
+          <h3>1. Choose Your AI Interviewer Persona</h3>
+          <div class="persona-selector">
+            <label class="persona-option selected" data-persona="alex_tech">
+              <input type="radio" name="persona" value="alex_tech" checked>
+              <div class="persona-avatar-preview alex-gradient">👨‍💻</div>
+              <div class="persona-meta">
+                <h4>Alex Vance <span class="persona-tag">FAANG Staff Bar Raiser</span></h4>
+                <p>High technical rigor, probes architecture bottlenecks, challenges hand-wavy trade-offs.</p>
+              </div>
+            </label>
+
+            <label class="persona-option" data-persona="maya_pm">
+              <input type="radio" name="persona" value="maya_pm">
+              <div class="persona-avatar-preview maya-gradient">👩‍💼</div>
+              <div class="persona-meta">
+                <h4>Maya Lin <span class="persona-tag">Group Product Manager</span></h4>
+                <p>Focuses on user empathy, product judgment, ambiguity handling, and STAR frameworks.</p>
+              </div>
+            </label>
+
+            <label class="persona-option" data-persona="vikram_startup">
+              <input type="radio" name="persona" value="vikram_startup">
+              <div class="persona-avatar-preview vikram-gradient">🚀</div>
+              <div class="persona-meta">
+                <h4>Vikram Rao <span class="persona-tag">Fintech CTO & Founder</span></h4>
+                <p>Fast-paced, extreme ownership, real-world execution trade-offs, and speed.</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="card setup-card">
+          <h3>2. Customize Track & Self-Baseline</h3>
+          <div class="form-group">
+            <label>Target Interview Track</label>
+            <select id="selectTrack" class="form-control">
+              <option>Software Engineering (Fullstack / Backend)</option>
+              <option>Systems Design & Architecture</option>
+              <option>AI / Machine Learning Engineering</option>
+              <option>Associate Product Manager (APM)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>How confident do you currently feel? (1-5)</label>
+            <div class="rating-stars" id="preConfidenceStars">
+              <span class="star" data-val="1">★</span>
+              <span class="star" data-val="2">★</span>
+              <span class="star selected" data-val="3">★</span>
+              <span class="star" data-val="4">★</span>
+              <span class="star" data-val="5">★</span>
+            </div>
+            <span class="field-hint">We use this to measure your confidence jump post-interview.</span>
+          </div>
+
+          <div class="ground-rules-box">
+            <div class="box-title">🛡️ Assignment Ground Rules Notice</div>
+            <p>You are interacting with an autonomous AI Avatar. No video or biometric data is stored.</p>
+          </div>
+
+          <button id="btnStartInterview" class="btn-primary-lg">
+            <span>Launch Avatar Interview</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewInterview" class="view-section">
+      <div class="interview-layout">
+        <div class="avatar-stage-container card">
+          <div class="stage-header">
+            <div class="interviewer-badge" id="interviewerBadge">
+              <span class="badge-dot"></span>
+              <span id="badgeInterviewerName">Alex Vance</span>
+            </div>
+            <div class="question-tracker">
+              Round <span id="lblCurrentRound">1</span> of <span id="lblTotalRounds">3</span>
+            </div>
+          </div>
+
+          <div class="avatar-canvas-wrapper">
+            <canvas id="avatarCanvas" width="420" height="420"></canvas>
+            <div class="avatar-status-pill" id="avatarStatusPill">
+              <span class="status-icon">💬</span>
+              <span id="avatarStatusText">Speaking...</span>
+            </div>
+          </div>
+
+          <div class="question-dialog-box">
+            <span class="dialog-label">Question:</span>
+            <p id="lblQuestionText">Loading first question...</p>
+          </div>
+        </div>
+
+        <div class="response-cockpit card">
+          <div class="cockpit-header">
+            <h3>Your Response</h3>
+            <div class="timer-badge" id="timerBadge">⏱️ 02:00</div>
+          </div>
+
+          <div class="transcript-area">
+            <textarea id="txtCandidateAnswer" placeholder="Speak into your microphone or type your structured answer here... (Use STAR method: Situation, Task, Action, Result)"></textarea>
+            <div class="speech-live-wave" id="speechWave">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span class="wave-text">Listening to your voice...</span>
+            </div>
+          </div>
+
+          <div class="cockpit-actions">
+            <button id="btnToggleMic" class="btn-mic">
+              <span class="mic-icon">🎙️</span>
+              <span id="lblMicStatus">Start Speaking</span>
+            </button>
+            <button id="btnSubmitAnswer" class="btn-primary">
+              <span>Submit Answer</span>
+              <span>↵</span>
+            </button>
+          </div>
+
+          <div class="interim-feedback-box" id="interimFeedbackBox">
+            <span class="tip-icon">💡</span>
+            <p id="lblInterimFeedback">Tip: Structure your points with concrete numbers and specific actions you personally owned.</p>
+          </div>
+
+          <div class="interview-progress-bar">
+            <div class="progress-fill" id="progressBarFill" style="width: 33%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewScorecard" class="view-section">
+      <div class="scorecard-header">
+        <span class="hero-tag">Evaluation Complete</span>
+        <h1>Your Post-Interview Diagnostic Scorecard</h1>
+        <p>Comprehensive multi-agent evaluation of your answers, pacing, and STAR rigor.</p>
+      </div>
+
+      <div class="scorecard-grid">
+        <div class="card overall-score-card">
+          <div class="score-circle-wrapper">
+            <div class="score-circle">
+              <span class="score-num" id="lblOverallScore">84</span>
+              <span class="score-den">/100</span>
+            </div>
+          </div>
+          <div class="hiring-badge" id="lblHiringBadge">HIRE</div>
+          <p class="score-summary" id="lblActionableTakeaway">Strong problem solving with clear execution. Tighten up the measurable result metrics.</p>
+        </div>
+
+        <div class="card metrics-breakdown-card">
+          <h3>Evaluation Dimensions</h3>
+          <div class="metric-row">
+            <div class="metric-meta"><span>1. STAR Method Rigor</span><strong id="valStarScore">85%</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barStar" style="width: 85%;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-meta"><span>2. Technical & Problem Solving Depth</span><strong id="valTechScore">80%</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barTech" style="width: 80%;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-meta"><span>3. Verbal Clarity & Conciseness</span><strong id="valClarityScore">88%</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barClarity" style="width: 88%;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-meta"><span>4. Ownership & Impact ("I" vs "We")</span><strong id="valOwnershipScore">82%</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barOwnership" style="width: 82%;"></div></div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-meta"><span>5. Confidence & Composure</span><strong id="valConfidenceScore">78%</strong></div>
+            <div class="bar-track"><div class="bar-fill" id="barConfidence" style="width: 78%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card turn-breakdown-card">
+        <h3>Question-by-Question Deep Dive & AI Gold Standard Exemplars</h3>
+        <div id="turnEvaluationsContainer" class="turns-container"></div>
+      </div>
+
+      <div class="card feedback-collection-card">
+        <h3>Rate Your Session & Validation Signal</h3>
+        <p>How confident do you feel after practicing with the AI Avatar?</p>
+        <div class="post-stars-container">
+          <div class="rating-stars" id="postConfidenceStars">
+            <span class="star" data-val="1">★</span>
+            <span class="star" data-val="2">★</span>
+            <span class="star" data-val="3">★</span>
+            <span class="star" data-val="4">★</span>
+            <span class="star selected" data-val="5">★</span>
+          </div>
+        </div>
+        <div class="form-group mt-3">
+          <label>How likely are you to recommend ApexMock AI Avatar to a peer? (1-10 NPS)</label>
+          <input type="range" id="rngNps" min="1" max="10" value="9" class="slider">
+          <div class="slider-labels"><span>1 (Not likely)</span><strong id="lblNpsValue">9 / 10</strong><span>10 (Extremely likely)</span></div>
+        </div>
+        <div class="form-group">
+          <label>What was the most realistic or challenging part of the Avatar interaction?</label>
+          <textarea id="txtQualitativeFeedback" class="form-control" placeholder="The vocal pressure and real-time facial reactions made me stop hesitating..."></textarea>
+        </div>
+        <button id="btnSubmitFeedback" class="btn-primary">Submit Feedback & Save Signal</button>
+        <button id="btnRestart" class="btn-secondary">Practice Another Round</button>
+      </div>
+    </section>
+
+    <div id="modalAnalytics" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📈 Real-Time Traction & Validation Telemetry</h2>
+          <button id="btnCloseModal" class="btn-close">×</button>
+        </div>
+        <div class="analytics-stats-grid">
+          <div class="stat-box"><span class="stat-num" id="statStarted">42</span><span class="stat-label">Total Mock Sessions</span></div>
+          <div class="stat-box"><span class="stat-num" id="statCompleted">38</span><span class="stat-label">Completed Sessions</span></div>
+          <div class="stat-box"><span class="stat-num" id="statCompRate">90.5%</span><span class="stat-label">Completion Rate</span></div>
+          <div class="stat-box"><span class="stat-num" id="statAvgNps">9.2/10</span><span class="stat-label">Net Promoter Score</span></div>
+        </div>
+        <div class="testimonials-list">
+          <h4>Recent Candidate Validation Feedback:</h4>
+          <div id="testimonialsContainer"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>ApexMock AI • Built for the Kinetic AGE Product Intern Assignment • Transparent AI Ground Rules Compliant</p>
+  </footer>
+
+  <script src="js/avatar.js"></script>
+  <script src="js/audio_controller.js"></script>
+  <script src="js/api_client.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
